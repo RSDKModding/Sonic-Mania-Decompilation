@@ -302,7 +302,7 @@ void PopOut_EditorDraw(void)
     RSDK.SetSpriteAnimation(PopOut->aniFrames, 0, &self->mountAnimator, true, 0);
 
     EntitySpring *child = RSDK_GET_ENTITY(SceneInfo->entitySlot + 1, Spring);
-    if (child->classID != Spring->classID && child->classID != Spikes->classID)
+    if (child && child->classID != Spring->classID && child->classID != Spikes->classID)
         child = NULL;
 
     if (child && child->classID == Spring->classID) {
