@@ -451,16 +451,16 @@ void CrashTest_EditorDraw(void)
     RSDK.SetSpriteAnimation(CrashTest->aniFrames, 6, &self->lightAnimator, false, 0);
     RSDK.SetSpriteAnimation(CrashTest->aniFrames, 4, &self->stopperAnimator, false, 0);
 
-    Vector2 lightPos = self->startPos;
+    Vector2 lightPos = self->position;
     lightPos.x += 0x300000 * (2 * (self->direction != FLIP_NONE) - 1);
 
-    Vector2 carPos = self->startPos;
+    Vector2 carPos = self->position;
     carPos.x += self->travelDistance * (2 * (self->direction != FLIP_NONE) - 1);
 
     Vector2 stopperPos;
     stopperPos.x =
-        (2 * (self->direction != FLIP_NONE) - 1) * (self->length << 16) + self->startPos.x + 0x340000 * (2 * (self->direction != FLIP_NONE) - 1);
-    stopperPos.y = self->startPos.y;
+        (2 * (self->direction != FLIP_NONE) - 1) * (self->length << 16) + self->position.x + 0x340000 * (2 * (self->direction != FLIP_NONE) - 1);
+    stopperPos.y = self->position.y;
 
     RSDK.DrawSprite(&self->lightAnimator, &lightPos, false);
     RSDK.DrawSprite(&self->stopperAnimator, &stopperPos, false);
